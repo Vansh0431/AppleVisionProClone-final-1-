@@ -161,7 +161,7 @@ const HeroSection = () => {
           transition={{ duration: 2, delay: 0.4, ease: "easeOut" }}
         >
           <motion.img 
-            src="https://images.unsplash.com/photo-1617802690992-15d93263d3a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&h=1000" 
+            src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&h=1000" 
             alt="Apple Vision Pro 3D render" 
             className="w-full h-full object-contain rounded-3xl filter drop-shadow-2xl relative z-20"
             animate={{
@@ -270,19 +270,6 @@ const HeroSection = () => {
           </motion.button>
         </motion.div>
 
-        {/* Scroll indicator matching video section */}
-        <motion.div 
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 2 }}
-        >
-          <div className="glass-morphism rounded-full px-6 py-3 border border-white/20">
-            <p className="text-white text-sm font-medium" data-testid="hero-scroll-text">
-              Scroll to explore
-            </p>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

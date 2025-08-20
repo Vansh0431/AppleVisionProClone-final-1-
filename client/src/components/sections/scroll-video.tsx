@@ -65,12 +65,14 @@ const ScrollVideo = () => {
               </div>
               
               <div className="text-center text-white">
-                <p className="text-3xl font-bold mb-2" data-testid="text-experience-title">
+                <p className="text-3xl font-bold mb-6" data-testid="text-experience-title">
                   Experience like never before
                 </p>
-                <p className="text-gray-300" data-testid="text-scroll-instruction">
-                  Scroll to explore
-                </p>
+                <div className="glass-morphism rounded-full px-6 py-3 border border-white/20 inline-block">
+                  <p className="text-white text-sm font-medium" data-testid="text-scroll-instruction">
+                    Scroll to explore
+                  </p>
+                </div>
               </div>
             </div>
           </div>

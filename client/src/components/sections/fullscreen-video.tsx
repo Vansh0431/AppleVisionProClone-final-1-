@@ -33,7 +33,7 @@ const FullscreenVideo = () => {
           poster="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080"
           data-testid="fullscreen-vision-pro-video"
         >
-          <source src="https://player.vimeo.com/external/434045526.sd.mp4?s=c27eecc69a27dbc4a5bcebe5fea8fd1b7c1d1c36&profile_id=165&oauth2_token_id=57447761" type="video/mp4" />
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4" type="video/mp4" />
         </video>
         
         {/* Dark overlay for better text readability */}
@@ -114,7 +114,7 @@ const FullscreenVideo = () => {
       >
         <div className="glass-morphism rounded-full px-6 py-3 border border-white/20">
           <p className="text-white text-sm font-medium" data-testid="video-progress-text">
-            Scroll to continue exploring
+            Scroll to explore
           </p>
         </div>
       </motion.div>
