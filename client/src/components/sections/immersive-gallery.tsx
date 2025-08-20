@@ -14,7 +14,7 @@ const ImmersiveGallery = () => {
   };
 
   return (
-    <section className="py-20 bg-black">
+    <section className="section-spacing bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-16"
@@ -44,12 +44,23 @@ const ImmersiveGallery = () => {
               data-testid={`gallery-item-${index}`}
             >
               <div className="relative overflow-hidden rounded-3xl">
-                <img 
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110"
-                  data-testid={`gallery-image-${index}`}
-                />
+                {activeVideo === item.title ? (
+                  <video 
+                    src={item.video}
+                    autoPlay
+                    muted
+                    loop
+                    className="w-full h-80 object-cover hover-video"
+                    data-testid={`gallery-video-${index}`}
+                  />
+                ) : (
+                  <img 
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110"
+                    data-testid={`gallery-image-${index}`}
+                  />
+                )}
                 
                 {/* Video overlay */}
                 <motion.div 

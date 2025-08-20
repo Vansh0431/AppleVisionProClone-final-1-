@@ -4,7 +4,7 @@ import { TESTIMONIALS } from "@/lib/constants";
 
 const CustomerTestimonials = () => {
   return (
-    <section className="py-20 bg-gray-100 text-black">
+    <section className="section-spacing bg-gray-100 text-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-16"
@@ -35,12 +35,12 @@ const CustomerTestimonials = () => {
                 className="p-8 h-full bg-white/90 hover:bg-white/95"
                 data-testid={`testimonial-card-${testimonial.name.toLowerCase()}`}
               >
-                <img 
-                  src={testimonial.avatar}
-                  alt={`${testimonial.name} - ${testimonial.role}`}
-                  className="w-16 h-16 rounded-full mb-4 object-cover"
-                  data-testid={`avatar-${testimonial.name.toLowerCase()}`}
-                />
+                <div 
+                  className="w-16 h-16 rounded-full mb-4 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-2xl"
+                  data-testid={`icon-${testimonial.name.toLowerCase()}`}
+                >
+                  {testimonial.icon}
+                </div>
                 
                 <div className="mb-4">
                   <div className="flex text-yellow-500 mb-2">

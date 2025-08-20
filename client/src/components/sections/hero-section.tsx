@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const HeroSection = () => {
   const { scrollY } = useScrollAnimation();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -18,48 +20,124 @@ const HeroSection = () => {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
+  useEffect(() => {
+    // Auto-play astronaut video when component mounts
+    if (videoRef.current) {
+      videoRef.current.play().then(() => {
+        setIsVideoLoaded(true);
+      }).catch(console.log);
+    }
+  }, []);
+
   return (
     <section 
       id="hero" 
       className="relative min-h-screen flex items-center justify-center hero-gradient overflow-hidden"
     >
-      {/* Floating 3D background elements */}
+      {/* Advanced 3D Space Background with Astronaut Video */}
       <div className="absolute inset-0 spatial-depth">
+        {/* Astronaut Video Background */}
         <motion.div 
-          className="absolute top-20 left-10 w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full opacity-20"
+          className="absolute inset-0 z-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: isVideoLoaded ? 0.3 : 0 }}
+          transition={{ duration: 2 }}
+        >
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
+            poster="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080"
+          >
+            <source src="https://player.vimeo.com/external/434045526.sd.mp4?s=c27eecc69a27dbc4a5bcebe5fea8fd1b7c1d1c36&profile_id=165&oauth2_token_id=57447761" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-black/50" />
+        </motion.div>
+
+        {/* Advanced Floating 3D Elements */}
+        <motion.div 
+          className="absolute top-20 left-10 w-32 h-32 rounded-full opacity-30"
+          style={{
+            background: 'conic-gradient(from 180deg at 50% 50%, #3b82f6, #8b5cf6, #ec4899, #3b82f6)',
+            filter: 'blur(1px)'
+          }}
+          animate={{
+            y: [0, -40, 0],
+            x: mousePosition.x * 2,
+            rotateZ: scrollY * 0.2,
+            scale: [1, 1.2, 1]
+          }}
+          transition={{ duration: 8, repeat: Infinity }}
+        />
+        <motion.div 
+          className="absolute bottom-40 right-20 w-48 h-48 rounded-full opacity-20"
+          style={{
+            background: 'radial-gradient(circle, #ff6b6b, #4ecdc4, #45b7d1)',
+            filter: 'blur(2px)'
+          }}
+          animate={{
+            y: [0, -60, 0],
+            x: mousePosition.x * 0.8,
+            rotateY: scrollY * 0.15,
+            scale: [1, 0.8, 1.1, 1]
+          }}
+          transition={{ duration: 12, repeat: Infinity, delay: 2 }}
+        />
+        <motion.div 
+          className="absolute top-1/3 right-1/4 w-24 h-24 rounded-full opacity-40"
+          style={{
+            background: 'linear-gradient(45deg, #667eea, #764ba2)',
+            filter: 'blur(0.5px)'
+          }}
+          animate={{
+            y: [0, -25, 0],
+            x: mousePosition.x * 1.8,
+            rotateX: scrollY * 0.12,
+            scale: [1, 1.3, 0.9, 1]
+          }}
+          transition={{ duration: 6, repeat: Infinity, delay: 4 }}
+        />
+        
+        {/* Additional Space Elements */}
+        <motion.div 
+          className="absolute top-1/2 left-1/3 w-16 h-16 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 opacity-35"
+          animate={{
+            y: [0, -35, 0],
+            x: mousePosition.y * 0.6,
+            rotateZ: -scrollY * 0.1,
+            scale: [1, 1.4, 1]
+          }}
+          transition={{ duration: 10, repeat: Infinity, delay: 1 }}
+        />
+        <motion.div 
+          className="absolute bottom-1/3 left-1/4 w-20 h-20 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 opacity-25"
           animate={{
             y: [0, -20, 0],
-            x: mousePosition.x,
-            rotateZ: scrollY * 0.1
+            x: mousePosition.x * -0.4,
+            rotateY: scrollY * 0.08,
+            scale: [1, 0.7, 1.2, 1]
           }}
-          transition={{ duration: 6, repeat: Infinity }}
-        />
-        <motion.div 
-          className="absolute bottom-40 right-20 w-32 h-32 bg-gradient-to-r from-pink-500 to-red-500 rounded-full opacity-15"
-          animate={{
-            y: [0, -30, 0],
-            x: mousePosition.x * 0.5,
-            rotateZ: -scrollY * 0.05
-          }}
-          transition={{ duration: 8, repeat: Infinity, delay: 2 }}
-        />
-        <motion.div 
-          className="absolute top-1/3 right-1/4 w-16 h-16 bg-gradient-to-r from-green-500 to-blue-500 rounded-full opacity-25"
-          animate={{
-            y: [0, -15, 0],
-            x: mousePosition.x * 1.5,
-            rotateZ: scrollY * 0.08
-          }}
-          transition={{ duration: 4, repeat: Infinity, delay: 4 }}
+          transition={{ duration: 14, repeat: Infinity, delay: 3 }}
         />
       </div>
 
       <div className="relative z-10 text-center max-w-4xl mx-auto px-4">
         <motion.h1 
-          className="text-6xl md:text-8xl font-bold mb-6 text-white"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
+          className="text-6xl md:text-8xl font-black mb-6 text-white tracking-tight"
+          style={{
+            fontFamily: 'SF Pro Display, -apple-system, system-ui, sans-serif',
+            background: 'linear-gradient(135deg, #ffffff 0%, #e2e8f0 50%, #ffffff 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
+            textShadow: '0 0 60px rgba(255,255,255,0.5)'
+          }}
+          initial={{ opacity: 0, y: 50, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1.5, ease: "easeOut" }}
           data-testid="hero-title"
         >
           Apple Vision Pro
@@ -75,47 +153,85 @@ const HeroSection = () => {
           Welcome to the era of spatial computing.
         </motion.p>
         
-        {/* 3D Product Showcase */}
+        {/* Advanced 3D Product Showcase */}
         <motion.div 
           className="relative mx-auto w-96 h-96 mb-8"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
+          initial={{ opacity: 0, scale: 0.8, rotateY: -180 }}
+          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+          transition={{ duration: 2, delay: 0.4, ease: "easeOut" }}
         >
           <motion.img 
-            src="https://images.unsplash.com/photo-1617802690992-15d93263d3a9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=800" 
+            src="https://images.unsplash.com/photo-1592478411213-6153e4ebc696?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800" 
             alt="Apple Vision Pro 3D render" 
             className="w-full h-full object-contain rounded-3xl filter drop-shadow-2xl"
             animate={{
-              y: [0, -20, 0],
-              rotateX: mousePosition.y * 0.1,
-              rotateY: mousePosition.x * 0.1
+              y: [0, -30, 0],
+              rotateX: mousePosition.y * 0.2,
+              rotateY: mousePosition.x * 0.2,
+              rotateZ: [0, 5, -5, 0]
             }}
             transition={{ 
-              y: { duration: 6, repeat: Infinity },
-              rotateX: { duration: 0.3 },
-              rotateY: { duration: 0.3 }
+              y: { duration: 8, repeat: Infinity },
+              rotateX: { duration: 0.2 },
+              rotateY: { duration: 0.2 },
+              rotateZ: { duration: 10, repeat: Infinity }
             }}
             style={{
               transformStyle: 'preserve-3d',
-              boxShadow: '0 0 40px rgba(59, 130, 246, 0.6)'
+              boxShadow: '0 0 80px rgba(59, 130, 246, 0.8), 0 0 160px rgba(147, 51, 234, 0.4)'
             }}
             data-testid="hero-product-image"
           />
           
-          {/* Interactive hotspots */}
+          {/* Advanced Interactive Hotspots */}
           <motion.div 
-            className="absolute top-1/4 left-1/4 w-4 h-4 bg-blue-500 rounded-full cursor-pointer"
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 2, repeat: Infinity }}
+            className="absolute top-1/4 left-1/4 w-6 h-6 rounded-full cursor-pointer flex items-center justify-center"
+            style={{
+              background: 'radial-gradient(circle, #3b82f6, #1d4ed8)',
+              boxShadow: '0 0 20px rgba(59, 130, 246, 0.8)'
+            }}
+            animate={{ 
+              scale: [1, 1.5, 1],
+              rotate: [0, 360],
+              boxShadow: ['0 0 20px rgba(59, 130, 246, 0.8)', '0 0 40px rgba(59, 130, 246, 1)', '0 0 20px rgba(59, 130, 246, 0.8)']
+            }}
+            transition={{ duration: 3, repeat: Infinity }}
             data-testid="hotspot-eye-tracking"
-          />
+          >
+            <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
+          </motion.div>
           <motion.div 
-            className="absolute bottom-1/3 right-1/3 w-4 h-4 bg-green-500 rounded-full cursor-pointer"
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 1 }}
+            className="absolute bottom-1/3 right-1/3 w-6 h-6 rounded-full cursor-pointer flex items-center justify-center"
+            style={{
+              background: 'radial-gradient(circle, #10b981, #059669)',
+              boxShadow: '0 0 20px rgba(16, 185, 129, 0.8)'
+            }}
+            animate={{ 
+              scale: [1, 1.5, 1],
+              rotate: [0, -360],
+              boxShadow: ['0 0 20px rgba(16, 185, 129, 0.8)', '0 0 40px rgba(16, 185, 129, 1)', '0 0 20px rgba(16, 185, 129, 0.8)']
+            }}
+            transition={{ duration: 3, repeat: Infinity, delay: 1.5 }}
             data-testid="hotspot-hand-tracking"
-          />
+          >
+            <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
+          </motion.div>
+          <motion.div 
+            className="absolute top-1/2 right-1/4 w-6 h-6 rounded-full cursor-pointer flex items-center justify-center"
+            style={{
+              background: 'radial-gradient(circle, #8b5cf6, #7c3aed)',
+              boxShadow: '0 0 20px rgba(139, 92, 246, 0.8)'
+            }}
+            animate={{ 
+              scale: [1, 1.5, 1],
+              rotate: [0, 180, 360],
+              boxShadow: ['0 0 20px rgba(139, 92, 246, 0.8)', '0 0 40px rgba(139, 92, 246, 1)', '0 0 20px rgba(139, 92, 246, 0.8)']
+            }}
+            transition={{ duration: 4, repeat: Infinity, delay: 2 }}
+            data-testid="hotspot-spatial-audio"
+          >
+            <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
+          </motion.div>
         </motion.div>
 
         <motion.div 
