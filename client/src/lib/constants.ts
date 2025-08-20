@@ -13,11 +13,11 @@ export const PRICING = {
 
 export const TESTIMONIALS = [
   {
-    name: "VANSH",
-    role: "Software Developer",
-    location: "Mumbai",
-    content: "Vision Pro has completely revolutionized how I approach software development. The spatial workspace is incredible.",
-    icon: "💻"
+    name: "BHAVY",
+    role: "Entrepreneur",
+    location: "Chennai",
+    content: "Vision Pro has transformed how we present to clients. 3D prototypes come alive in meetings.",
+    icon: "🚀"
   },
   {
     name: "RAM",
@@ -48,11 +48,11 @@ export const TESTIMONIALS = [
     icon: "🏗️"
   },
   {
-    name: "BHAVY",
-    role: "Entrepreneur",
-    location: "Chennai",
-    content: "Vision Pro has transformed how we present to clients. 3D prototypes come alive in meetings.",
-    icon: "🚀"
+    name: "VANSH",
+    role: "Software Developer",
+    location: "Mumbai",
+    content: "Vision Pro has completely revolutionized how I approach software development. The spatial workspace is incredible.",
+    icon: "💻"
   }
 ];
 
@@ -60,19 +60,19 @@ export const FEATURES = [
   {
     title: "Eye & Hand Tracking",
     description: "Navigate with precision using your eyes, hands, and voice. No controllers needed.",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+    image: "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
     video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
   },
   {
     title: "Spatial Computing",
     description: "Apps and content live in your space, creating infinite possibilities for productivity and entertainment.",
-    image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
     video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
   },
   {
     title: "Ultra-High Resolution",
     description: "More pixels than a 4K TV for each eye, creating the most advanced personal display ever.",
-    image: "https://images.unsplash.com/photo-1633113216943-3db9b6fcf455?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+    image: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
     video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
   }
 ];

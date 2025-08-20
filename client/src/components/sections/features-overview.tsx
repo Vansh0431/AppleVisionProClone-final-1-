@@ -34,7 +34,7 @@ const FeaturesOverview = () => {
             >
               <GlassCard 
                 variant="interactive" 
-                className="p-8 h-full bg-white/80 text-black group cursor-pointer"
+                className="p-8 h-full bg-white/80 text-black group cursor-pointer premium-hover premium-glass"
                 data-testid={`feature-card-${index}`}
               >
                 <div 

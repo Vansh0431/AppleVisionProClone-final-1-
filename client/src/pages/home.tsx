@@ -1,6 +1,7 @@
 import Navigation from "@/components/ui/navigation";
 import Footer from "@/components/ui/footer";
 import HeroSection from "@/components/sections/hero-section";
+import FullscreenVideo from "@/components/sections/fullscreen-video";
 import ScrollVideo from "@/components/sections/scroll-video";
 import FeaturesOverview from "@/components/sections/features-overview";
 import InteractiveExperience from "@/components/sections/interactive-experience";
@@ -15,6 +16,7 @@ const Home = () => {
       <Navigation />
       <main>
         <HeroSection />
+        <FullscreenVideo />
         <ScrollVideo />
         <FeaturesOverview />
         <InteractiveExperience />

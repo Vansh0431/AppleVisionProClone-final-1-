@@ -101,9 +101,9 @@ const InteractiveExperience = () => {
             <GlassCard className="p-8 bg-gradient-to-br from-purple-900/20 to-blue-900/20">
               <div className="relative">
                 <img 
-                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                  src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800" 
                   alt="Futuristic workspace with floating screens" 
-                  className="w-full h-80 object-cover rounded-2xl mb-6"
+                  className="w-full h-80 object-cover rounded-2xl mb-6 animate-levitate premium-hover"
                   data-testid="workspace-demo-image"
                 />
                 
