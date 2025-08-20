@@ -99,11 +99,11 @@ const InteractiveExperience = () => {
             viewport={{ once: true }}
           >
             <GlassCard className="p-8 bg-gradient-to-br from-purple-900/20 to-blue-900/20">
-              <div className="relative">
+              <div className="relative my-8">
                 <img 
-                  src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800" 
-                  alt="Futuristic workspace with floating screens" 
-                  className="w-full h-80 object-cover rounded-2xl mb-6 animate-levitate premium-hover"
+                  src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&h=900" 
+                  alt="Person wearing Apple Vision Pro with hand controllers" 
+                  className="w-full h-96 object-cover rounded-2xl mb-6 animate-levitate premium-hover shadow-2xl"
                   data-testid="workspace-demo-image"
                 />
                 

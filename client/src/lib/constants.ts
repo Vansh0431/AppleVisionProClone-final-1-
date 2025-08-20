@@ -14,10 +14,10 @@ export const PRICING = {
 export const TESTIMONIALS = [
   {
     name: "BHAVY",
-    role: "Entrepreneur",
+    role: "Software Developer",
     location: "Chennai",
-    content: "Vision Pro has transformed how we present to clients. 3D prototypes come alive in meetings.",
-    icon: "🚀"
+    content: "Vision Pro has completely revolutionized how I approach software development. The spatial workspace is incredible.",
+    icon: "💻"
   },
   {
     name: "RAM",
@@ -49,10 +49,10 @@ export const TESTIMONIALS = [
   },
   {
     name: "VANSH",
-    role: "Software Developer",
+    role: "Entrepreneur",
     location: "Mumbai",
-    content: "Vision Pro has completely revolutionized how I approach software development. The spatial workspace is incredible.",
-    icon: "💻"
+    content: "Vision Pro has transformed how we present to clients. 3D prototypes come alive in meetings.",
+    icon: "🚀"
   }
 ];
 
@@ -60,7 +60,7 @@ export const FEATURES = [
   {
     title: "Eye & Hand Tracking",
     description: "Navigate with precision using your eyes, hands, and voice. No controllers needed.",
-    image: "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+    image: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
     video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
   },
   {
@@ -105,7 +105,7 @@ export const GALLERY_ITEMS = [
     title: "Gaming in 3D Space",
     description: "Experience games like never before in spatial reality",
     image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+    video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"
   },
   {
     title: "Productivity Redefined",
@@ -123,6 +123,6 @@ export const GALLERY_ITEMS = [
     title: "Entertainment",
     description: "Your personal cinema anywhere",
     image: "https://images.unsplash.com/photo-1489599735296-c6e62c5b9dd4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+    video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4"
   }
 ];

@@ -42,24 +42,21 @@ const FeaturesOverview = () => {
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                 >
-                  {hoveredIndex === index ? (
-                    <video 
-                      src={feature.video}
-                      autoPlay
-                      muted
-                      loop
-                      className="w-full h-48 object-cover hover-video"
-                      data-testid={`feature-video-${index}`}
-                    />
-                  ) : (
-                    <img 
-                      src={feature.image}
-                      alt={feature.title}
-                      className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
-                      data-testid={`feature-image-${index}`}
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                  <img 
+                    src={feature.image}
+                    alt={feature.title}
+                    className={`w-full h-48 object-cover transition-all duration-500 ${
+                      hoveredIndex === index 
+                        ? 'scale-110 brightness-110 shadow-2xl transform-gpu' 
+                        : 'scale-100'
+                    }`}
+                    data-testid={`feature-image-${index}`}
+                  />
+                  <div className={`absolute inset-0 transition-all duration-500 ${
+                    hoveredIndex === index 
+                      ? 'bg-gradient-to-t from-blue-600/30 to-purple-600/20' 
+                      : 'bg-gradient-to-t from-black/20 to-transparent'
+                  }`} />
                 </div>
                 
                 <h3 className="text-2xl font-bold mb-4" data-testid={`feature-title-${index}`}>

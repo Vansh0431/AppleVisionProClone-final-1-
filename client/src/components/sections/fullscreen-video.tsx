@@ -14,7 +14,7 @@ const FullscreenVideo = () => {
   }, []);
 
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-black">
+    <section className="relative w-full h-screen overflow-hidden bg-black mt-20 mb-20">
       {/* Full screen Apple Vision Pro working video */}
       <motion.div 
         className="absolute inset-0 z-10"
@@ -30,10 +30,10 @@ const FullscreenVideo = () => {
           loop
           playsInline
           className="w-full h-full object-cover"
-          poster="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080"
+          poster="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080"
           data-testid="fullscreen-vision-pro-video"
         >
-          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4" type="video/mp4" />
+          <source src="https://player.vimeo.com/external/434045526.sd.mp4?s=c27eecc69a27dbc4a5bcebe5fea8fd1b7c1d1c36&profile_id=165&oauth2_token_id=57447761" type="video/mp4" />
         </video>
         
         {/* Dark overlay for better text readability */}

@@ -57,9 +57,9 @@ const HeroSection = () => {
           <div className="absolute inset-0 bg-black/50" />
         </motion.div>
 
-        {/* Advanced Floating 3D Elements */}
+        {/* Advanced Floating 3D Elements - Moved away from main image */}
         <motion.div 
-          className="absolute top-20 left-10 w-32 h-32 rounded-full opacity-30 animate-matrix"
+          className="absolute top-20 left-20 w-24 h-24 rounded-full opacity-20 animate-matrix"
           style={{
             background: 'conic-gradient(from 180deg at 50% 50%, #3b82f6, #8b5cf6, #ec4899, #3b82f6)',
             filter: 'blur(1px)'
@@ -73,7 +73,7 @@ const HeroSection = () => {
           transition={{ duration: 8, repeat: Infinity }}
         />
         <motion.div 
-          className="absolute bottom-40 right-20 w-48 h-48 rounded-full opacity-20 animate-float3d"
+          className="absolute bottom-40 right-32 w-32 h-32 rounded-full opacity-15 animate-float3d"
           style={{
             background: 'radial-gradient(circle, #ff6b6b, #4ecdc4, #45b7d1)',
             filter: 'blur(2px)'
@@ -161,9 +161,9 @@ const HeroSection = () => {
           transition={{ duration: 2, delay: 0.4, ease: "easeOut" }}
         >
           <motion.img 
-            src="https://images.unsplash.com/photo-1643208589889-0735ad7218f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800" 
+            src="https://images.unsplash.com/photo-1617802690992-15d93263d3a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&h=1000" 
             alt="Apple Vision Pro 3D render" 
-            className="w-full h-full object-contain rounded-3xl filter drop-shadow-2xl relative z-10"
+            className="w-full h-full object-contain rounded-3xl filter drop-shadow-2xl relative z-20"
             animate={{
               y: [0, -30, 0],
               rotateX: mousePosition.y * 0.2,
@@ -268,6 +268,20 @@ const HeroSection = () => {
           >
             Learn More
           </motion.button>
+        </motion.div>
+
+        {/* Scroll indicator matching video section */}
+        <motion.div 
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 2 }}
+        >
+          <div className="glass-morphism rounded-full px-6 py-3 border border-white/20">
+            <p className="text-white text-sm font-medium" data-testid="hero-scroll-text">
+              Scroll to explore
+            </p>
+          </div>
         </motion.div>
       </div>
     </section>
