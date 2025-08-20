@@ -59,7 +59,7 @@ const HeroSection = () => {
 
         {/* Advanced Floating 3D Elements */}
         <motion.div 
-          className="absolute top-20 left-10 w-32 h-32 rounded-full opacity-30"
+          className="absolute top-20 left-10 w-32 h-32 rounded-full opacity-30 animate-matrix"
           style={{
             background: 'conic-gradient(from 180deg at 50% 50%, #3b82f6, #8b5cf6, #ec4899, #3b82f6)',
             filter: 'blur(1px)'
@@ -73,7 +73,7 @@ const HeroSection = () => {
           transition={{ duration: 8, repeat: Infinity }}
         />
         <motion.div 
-          className="absolute bottom-40 right-20 w-48 h-48 rounded-full opacity-20"
+          className="absolute bottom-40 right-20 w-48 h-48 rounded-full opacity-20 animate-float3d"
           style={{
             background: 'radial-gradient(circle, #ff6b6b, #4ecdc4, #45b7d1)',
             filter: 'blur(2px)'
@@ -155,15 +155,15 @@ const HeroSection = () => {
         
         {/* Advanced 3D Product Showcase */}
         <motion.div 
-          className="relative mx-auto w-96 h-96 mb-8"
+          className="relative mx-auto w-96 h-96 mb-8 expert-3d"
           initial={{ opacity: 0, scale: 0.8, rotateY: -180 }}
           animate={{ opacity: 1, scale: 1, rotateY: 0 }}
           transition={{ duration: 2, delay: 0.4, ease: "easeOut" }}
         >
           <motion.img 
-            src="https://images.unsplash.com/photo-1592478411213-6153e4ebc696?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800" 
+            src="https://images.unsplash.com/photo-1643208589889-0735ad7218f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800" 
             alt="Apple Vision Pro 3D render" 
-            className="w-full h-full object-contain rounded-3xl filter drop-shadow-2xl"
+            className="w-full h-full object-contain rounded-3xl filter drop-shadow-2xl relative z-10"
             animate={{
               y: [0, -30, 0],
               rotateX: mousePosition.y * 0.2,
@@ -178,7 +178,8 @@ const HeroSection = () => {
             }}
             style={{
               transformStyle: 'preserve-3d',
-              boxShadow: '0 0 80px rgba(59, 130, 246, 0.8), 0 0 160px rgba(147, 51, 234, 0.4)'
+              boxShadow: '0 0 80px rgba(59, 130, 246, 0.8), 0 0 160px rgba(147, 51, 234, 0.4)',
+              filter: 'brightness(1.1) contrast(1.1) saturate(1.2)'
             }}
             data-testid="hero-product-image"
           />

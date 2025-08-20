@@ -1,20 +1,51 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import { GALLERY_ITEMS } from "@/lib/constants";
 
 const ImmersiveGallery = () => {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [isInView, setIsInView] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   const handleVideoPlay = (itemTitle: string) => {
     setActiveVideo(itemTitle);
-    // In a real implementation, this would play the spatial video
     console.log(`Playing video: ${itemTitle}`);
-    setTimeout(() => setActiveVideo(null), 2000); // Simulate video loading
   };
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          // Auto-play all videos when section comes into view
+          videoRefs.current.forEach(video => {
+            if (video) {
+              video.play().catch(console.log);
+            }
+          });
+        } else {
+          // Pause all videos when section leaves view
+          videoRefs.current.forEach(video => {
+            if (video) {
+              video.pause();
+            }
+          });
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="section-spacing bg-black">
+    <section ref={sectionRef} className="section-spacing bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-16"
@@ -44,23 +75,23 @@ const ImmersiveGallery = () => {
               data-testid={`gallery-item-${index}`}
             >
               <div className="relative overflow-hidden rounded-3xl">
-                {activeVideo === item.title ? (
-                  <video 
-                    src={item.video}
-                    autoPlay
-                    muted
-                    loop
-                    className="w-full h-80 object-cover hover-video"
-                    data-testid={`gallery-video-${index}`}
-                  />
-                ) : (
-                  <img 
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110"
-                    data-testid={`gallery-image-${index}`}
-                  />
-                )}
+                <video 
+                  ref={el => videoRefs.current[index] = el}
+                  src={item.video}
+                  muted
+                  loop
+                  playsInline
+                  className="w-full h-80 object-cover hover-video"
+                  data-testid={`gallery-video-${index}`}
+                  poster={item.image}
+                />
+                <img 
+                  src={item.image}
+                  alt={item.title}
+                  className="absolute inset-0 w-full h-80 object-cover transition-all duration-500 group-hover:opacity-0"
+                  data-testid={`gallery-image-${index}`}
+                  style={{ opacity: isInView ? 0 : 1 }}
+                />
                 
                 {/* Video overlay */}
                 <motion.div 

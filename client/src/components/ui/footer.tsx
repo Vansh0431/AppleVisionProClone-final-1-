@@ -46,7 +46,7 @@ const Footer = () => {
         
         <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
           <p data-testid="text-copyright">&copy; 2024 Apple Inc. All rights reserved. Prices in Indian Rupees include applicable taxes.</p>
-          <p className="mt-2 text-sm" data-testid="text-made-in-india">Made with ❤️ for the Indian market</p>
+          <p className="mt-2 text-sm" data-testid="text-made-in-india">Made by VANSH with ❤️ for the Indian market</p>
         </div>
       </div>
     </footer>
