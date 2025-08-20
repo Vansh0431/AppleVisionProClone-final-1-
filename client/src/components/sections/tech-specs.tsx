@@ -4,7 +4,7 @@ import { TECH_SPECS } from "@/lib/constants";
 
 const TechSpecs = () => {
   return (
-    <section id="tech-specs" className="py-20 bg-black">
+    <section id="tech-specs" className="section-spacing bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-16"

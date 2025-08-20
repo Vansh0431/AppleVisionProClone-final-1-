@@ -31,7 +31,7 @@ const ScrollVideo = () => {
   return (
     <section 
       ref={sectionRef}
-      className="relative h-[300vh] bg-black"
+      className="relative h-[200vh] bg-black"
       data-testid="scroll-video-section"
     >
       <div className="scroll-video sticky top-1/2 transform -translate-y-1/2">
