@@ -1,0 +1,29 @@
+i would like to make a bit more changes too :-
+1) in the picture of the man has vision pro on his eye and contoler in his hands
+i would i like to make the "scroll to explore" as same as 
+you have given in the video above it 
+2)change the video you have given to the video of an astranuat from the space 
+and "scroll to continue exploring" must remains same 
+3)before the  the new video there must me some space and after it there must me same space 
+do it according to you as i think there is a much bigger space between the current video and the 
+picture of the man wearing the vision pro on his eyes 
+4) make the picture of the man wearing the apple vision pro on his eyes with controler in his hands 
+a bit larger and spaces should be maintained above and below the images according to you 
+5)in revolustionary features session change the eye and handtracking 
+image to other attractive and professional one also in the same session i want the images only and no videos 
+just on hovering the image it pops up like it is doing rightnow thats it 
+6)in immerse yourself the image is not visible 
+solve this too 
+7)in what early users say session swap the roles of the bhavy and vansh with each other 
+means make vansh an entereprenuer instead of software dev and make bhavy software dev
+8)in see it in action session 
+ in gaming in 3d space replace the current video with some gaming video
+and in same session for entertainment replace the video by some netflix video
+9) in the very first beginning make the navbar small in size at first and than on scrolling down the 
+navbar size increase and takes the size of the current navbar
+10) also in beginning only welcome to the era of spatial computing add the image of the apple vision pro 
+rather than netflix image and also here there is one problem that one blue bubble is inside the image which is not appretiated
+
+
+at last once again use the images and videos which looks professional and attractive for my website
+and of high quality too and make the above all changes
